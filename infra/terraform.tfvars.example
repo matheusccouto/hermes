@@ -1,0 +1,6 @@
+hostinger_api_token = "replace-me"
+ssh_public_key      = "ssh-ed25519 AAAA... replace-me"
+ssh_key_name        = "hermes"
+vps_plan            = "hostingercombr-vps-kvm1-brl-1m"
+data_center_id      = 22
+template_id         = 1121

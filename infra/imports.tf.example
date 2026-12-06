@@ -1,0 +1,10 @@
+# Copy this file to imports.tf and replace the ID with your existing Hostinger VPS ID.
+# You can find it with the Hostinger API (once HOSTINGER_API_TOKEN is set in your Codespace):
+#   curl -s -H "Authorization: Bearer $HOSTINGER_API_TOKEN" https://developers.hostinger.com/api/vps/v1/virtual-machines | jq '.[] | {id, hostname, ipv4}'
+#
+# After terraform apply imports it into Terraform Cloud state, you can delete imports.tf.
+
+import {
+  to = hostinger_vps.hermes
+  id = "REPLACE_WITH_VPS_ID"
+}
