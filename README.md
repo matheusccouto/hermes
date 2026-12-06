@@ -2,8 +2,8 @@
 
 Non-destructive Terraform (`infra/`) and OpenCode ops automation for the Hostinger VPS hosting Hermes Agent.
 
-- **Fix** (`fix.yml`): Manual (`workflow_dispatch`) OpenCode agent to diagnose and recover Hermes via SSH + Hostinger MCP (`.opencode/commands/fix.md`).
-- **Maintenance** (`maintenance.yml`): Weekly scheduled (`06:06 UTC` / `03:06 BRT` Sundays) OpenCode health check and safe cleanup (`.opencode/commands/maintenance.md`).
+- **Fix** (`fix.yml`): Manual (`workflow_dispatch`) OpenCode agent to diagnose and recover Hermes via SSH + Hostinger MCP (`.agents/skills/fix/SKILL.md`).
+- **Maintenance** (`maintenance.yml`): Weekly scheduled (`06:06 UTC` / `03:06 BRT` Sundays) OpenCode health check and safe cleanup (`.agents/skills/maintenance/SKILL.md`).
 - **Deploy Infrastructure** (`deploy-infra.yml`): HCP Terraform `plan` + `apply` on `infra/**` changes.
 
 ## Setup

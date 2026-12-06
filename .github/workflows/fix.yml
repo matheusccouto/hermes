@@ -26,6 +26,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
@@ -35,12 +37,13 @@ jobs:
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
+          install -d -m 700 ~/.ssh
           eval "$(ssh-agent -s)"
-          ssh-add - <<< "$SSH_PRIVATE_KEY"
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
           echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
 
       - name: Run OpenCode
-        uses: anomalyco/opencode/github@latest
+        uses: anomalyco/opencode/github@77fc88c8ade8e5a620ebbe1197f3a572d29ae91a # v2.4.5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
@@ -50,6 +53,6 @@ jobs:
           SYMPTOM: ${{ inputs.symptom }}
         with:
           model: ${{ inputs.model || vars.OPENCODE_MODEL }}
-          prompt: "Use the fix skill. If $SYMPTOM is non-empty in the environment, treat it as additional context."
+          prompt: "Use the fix skill. Check the SYMPTOM environment variable first; if non-empty, treat it as additional context."
           use_github_token: "true"
           share: "false"

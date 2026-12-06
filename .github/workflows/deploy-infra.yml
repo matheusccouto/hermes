@@ -27,6 +27,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: hashicorp/setup-terraform@v4
         with:
@@ -37,9 +39,6 @@ jobs:
 
       - name: Format & Validate
         run: terraform fmt -check && terraform validate
-
-      - name: Plan
-        run: terraform plan -input=false
 
       - name: Apply
         run: terraform apply -auto-approve -input=false

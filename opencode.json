@@ -3,7 +3,7 @@
   "mcp": {
     "hostinger-vps": {
       "type": "local",
-      "command": ["npx", "-y", "--package=@hostinger/mcp", "hostinger-vps-mcp"],
+      "command": ["npx", "-y", "--package=@hostinger/mcp@6.11.0", "hostinger-vps-mcp"],
       "environment": {
         "HOSTINGER_API_TOKEN": "{env:HOSTINGER_API_TOKEN}"
       },

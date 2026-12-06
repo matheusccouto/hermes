@@ -41,4 +41,5 @@ output "vps_ipv4" {
 output "vps_hostname" {
   description = "Hostinger VPS hostname"
   value       = hostinger_vps.hermes.hostname
+  sensitive   = true
 }
