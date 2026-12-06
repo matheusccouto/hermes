@@ -1,0 +1,44 @@
+name: Deploy Infrastructure
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - infra/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: infra
+
+    env:
+      TF_TOKEN_app_terraform_io: ${{ secrets.TF_CLOUD_API_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Init
+        run: terraform init
+
+      - name: Format & Validate
+        run: terraform fmt -check && terraform validate
+
+      - name: Apply
+        run: terraform apply -auto-approve -input=false

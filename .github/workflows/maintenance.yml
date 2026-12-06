@@ -1,0 +1,48 @@
+name: Maintenance
+
+on:
+  schedule:
+    # Weekly on Sundays at 06:06 UTC (03:06 BRT)
+    - cron: "6 6 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  maintenance:
+    name: Maintain Hermes VPS
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Load SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          eval "$(ssh-agent -s)"
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+
+      - name: Run OpenCode
+        uses: anomalyco/opencode/github@77fc88c8ade8e5a620ebbe1197f3a572d29ae91a # v2.4.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          VPS_IP: ${{ secrets.VPS_IP }}
+          SSH_USER: ${{ vars.SSH_USER || 'root' }}
+        with:
+          model: ${{ vars.OPENCODE_MODEL }}
+          prompt: "Use the maintenance skill."
+          use_github_token: "true"
+          share: "false"
